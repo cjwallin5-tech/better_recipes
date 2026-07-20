@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f6f1e7;
+  --paper-raised: #fffdf8;
+  --ink: #2a231c;
+  --ink-muted: #756a5a;
+  --line: #e2d8c4;
+  --rust: #a8451f;
+  --rust-deep: #8a3618;
+  --sage: #56603f;
+  --sage-tint: #e7e9dc;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-rust: var(--rust);
+  --color-rust-deep: var(--rust-deep);
+  --color-sage: var(--sage);
+  --color-sage-tint: var(--sage-tint);
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-source-sans);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #211c16;
+    --paper-raised: #2a2419;
+    --ink: #ece3d3;
+    --ink-muted: #a8977f;
+    --line: #43392a;
+    --rust: #d97b4f;
+    --rust-deep: #e89268;
+    --sage: #a9b78c;
+    --sage-tint: #333827;
+  }
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-attachment: fixed;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.35s ease-out;
+}
